@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segurança Digital para a Terceira Idade</title>
+    <!-- Ícones FontAwesome para identificação visual rápida -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- ESTILOS GERAIS DE ALTA ACESSIBILIDADE --- */
+        :root {
+            --primary-color: #1e40af;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #0f172a;
+            --text-light: #334155;
+            --success-color: #15803d;
+            --danger-color: #b91c1c;
+            --warning-bg: #fffbeb;
+            --warning-border: #d97706;
+            
+            /* Fontes ampliadas por padrão para leitura confortável de idosos */
+            --font-base: 22px; 
+            --font-title: 2.4rem;
+            --font-subtitle: 1.8rem;
+        }
+
+        /* Rolagem suave ao clicar nos links do menu */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-base);
+            line-height: 1.8; /* Espaçamento maior entre as linhas para facilitar leitura */
+            padding-bottom: 40px;
+        }
+
+        /* Foco super visível para navegação por teclado */
+        *:focus-visible {
+            outline: 5px solid var(--warning-border);
+            outline-offset: 3px;
+        }
+
+        /* --- BARRA DE ACESSIBILIDADE FIXA (INFORMATIVA) --- */
+        .accessibility-bar {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .accessibility-bar i {
+            margin-right: 8px;
+            color: #f59e0b;
+        }
+
+        /* --- BANNER INICIAL EM DESTAQUE --- */
+        .hero-banner {
+            background: linear-gradient(135deg, #1e3a8a, #0f172a);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero-banner h1 {
+            font-size: var(--font-title);
+            margin-bottom: 20px;
+            font-weight: 800;
+            color: #f8fafc;
+        }
+
+        .hero-banner p {
+            font-size: 1.35rem;
+            margin-bottom: 35px;
+            opacity: 0.95;
+        }
+
+        /* Botão de Ajuda de Emergência em Destaque */
+        .help-emergency-btn {
+            background-color: #dc2626;
+            color: white;
+            border: 3px solid #fca5a5;
+            padding: 20px 40px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 20px rgba(220, 38, 38, 0.4);
+            text-decoration: none;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .help-emergency-btn:hover {
+            background-color: #b91c1c;
+            transform: scale(1.03);
+            box-shadow: 0 12px 24px rgba(220, 38, 38, 0.5);
+        }
+
+        /* --- MENU DE NAVEGAÇÃO RÁPIDA --- */
+        .nav-menu {
+            background-color: #ffffff;
+            border-bottom: 3px solid #cbd5e1;
+            padding: 15px;
+            position: sticky;
+            top: 48px; /* Fica logo abaixo da barra informativa */
+            z-index: 999;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 950px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 2px solid #bfdbfe;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .nav-link:hover {
+            background-color: #eff6ff;
+            border-color: var(--primary-color);
+        }
+
+        /* --- CONTAINER PRINCIPAL --- */
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Títulos de Seção */
+        .section-title {
+            font-size: var(--font-subtitle);
+            color: #1e3a8a;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 4px solid #dbeafe;
+            padding-bottom: 12px;
+            scroll-margin-top: 140px; /* Evita que o topo da seção fique escondido atrás do menu fixo */
+        }
+
+        /* --- CARDS E CAIXAS INFORMATIVAS --- */
+        .info-card {
+            background: var(--card-bg);
+            border: 3px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        /* Sinais de Alerta para Golpes */
+        .grid-alerts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .alert-card {
+            background-color: #fffbeb;
+            border: 3px solid #fef08a;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .alert-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: #b45309;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .alert-card-header i {
+            font-size: 1.6rem;
+        }
+
+        /* Lista de Direitos */
+        .rights-list {
+            list-style: none;
+        }
+
+        .right-item {
+            background-color: #f0fdf4;
+            border: 3px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .right-icon {
+            background-color: #dcfce7;
+            color: #166534;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .right-content h4 {
+            color: #14532d;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        /* Alertas de Perigo e Proteção */
+        .alert-box {
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .alert-danger {
+            background-color: #fee2e2;
+            border-left: 8px solid var(--danger-color);
+            color: #991b1b;
+        }
+
+        .alert-success {
+            background-color: #dcfce7;
+            border-left: 8px solid var(--success-color);
+            color: #166534;
+        }
+
+        .alert-box i {
+            font-size: 1.6rem;
+            margin-top: 3px;
+        }
+
+        /* --- TREINAMENTO INTERATIVO COM DETAILS/SUMMARY (SEM JS) --- */
+        .quiz-container {
+            background-color: #ffffff;
+            border: 3px solid var(--primary-color);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .quiz-intro {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .scenario-details {
+            background-color: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Estilização do botão que revela a resposta */
+        .scenario-details summary {
+            padding: 25px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            cursor: pointer;
+            list-style: none; /* Esconde a setinha padrão do navegador */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            border-bottom: 2px solid #cbd5e1;
+        }
+
+        /* Alternativa de marcador para navegadores que não suportam esconder o padrão */
+        .scenario-details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* Botão simulado dentro do summary */
+        .summary-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .scenario-details[open] .summary-btn {
+            background-color: #475569;
+        }
+
+        .scenario-details[open] .summary-btn::before {
+            content: "\f00d"; /* Ícone de fechar */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+        }
+
+        /* Conteúdo revelado */
+        .scenario-content {
+            padding: 25px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scenario-text-desc {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 6px solid #cbd5e1;
+        }
+
+        /* --- SEÇÃO DE AJUDA E TELEFONES --- */
+        .emergency-section {
+            background-color: #fffbeb;
+            border: 4px solid #f59e0b;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 50px;
+            text-align: center;
+            scroll-margin-top: 140px;
+        }
+
+        .emergency-section h3 {
+            color: #b45309;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .phone-buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .phone-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #dc2626;
+            color: white;
+            font-size: 1.35rem;
+            font-weight: bold;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3);
+            transition: all 0.2s;
+        }
+
+        .phone-btn.yellow {
+            background-color: #d97706;
+            box-shadow: 0 5px 15px rgba(217, 119, 6, 0.3);
+        }
+
+        .phone-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            font-size: 1.1rem;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 850px) {
+            .grid-alerts {
+                grid-template-columns: 1fr;
+            }
+            .nav-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-link {
+                justify-content: center;
+            }
+            .nav-menu {
+                position: static; /* Remove sticky no celular para dar espaço à tela */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA INFORMATIVA DE ACESSIBILIDADE NATIVA -->
+    <div class="accessibility-bar" aria-label="Instrução de Zoom">
+        <p><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Dica visual: Para aumentar ainda mais as letras no computador, segure a tecla <strong>Ctrl</strong> e aperte a tecla <strong>+</strong>.</p>
+    </div>
+
+    <!-- BANNER INICIAL EM DESTAQUE (HERO) -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Guia Internet Segura</h1>
+            <p>Aprenda de forma simples a identificar golpes cotidianos, conheça os seus direitos e navegue no seu celular sem medo!</p>
+            
+            <!-- Link de Rolagem Direta para Ajuda de Emergência -->
+            <a href="#ajuda-urgente" class="help-emergency-btn" aria-label="Precisa de Ajuda Rápida? Clique para ir aos telefones">
+                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                PRECISA DE AJUDA AGORA? CLIQUE AQUI
+            </a>
+        </div>
+    </section>
+
+    <!-- MENU DE NAVEGAÇÃO RÁPIDA (Rola suavemente para cada seção) -->
+    <nav class="nav-menu" aria-label="Menu Principal">
+        <div class="nav-container">
+            <a href="#como-identificar" class="nav-link">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 1. Identificar Golpes
+            </a>
+            <a href="#dicas-seguranca" class="nav-link">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i> 2. Dicas de Segurança
+            </a>
+            <a href="#seus-direitos" class="nav-link">
+                <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> 3. Seus Direitos
+            </a>
+            <a href="#teste-treino" class="nav-link">
+                <i class="fa-solid fa-gamepad" aria-hidden="true"></i> 4. Testar Conhecimento
+            </a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- SEÇÃO 1: COMO IDENTIFICAR GOLPES NO DIA A DIA -->
+        <section id="como-identificar">
+            <h2 class="section-title">
+                <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>
+                Como Identificar Possíveis Golpes no Dia a Dia
+            </h2>
+            
+            <div class="info-card">
+                <p>Os golpistas costumam ser muito atenciosos, educados e tentam passar confiança. Porém, quase todas as armadilhas na internet ou no telefone utilizam os mesmos **4 Sinais de Alerta**. Memorize-os:</p>
+                
+                <div class="grid-alerts">
+                    <!-- Sinal 1 -->
+                    <article class="alert-card">
+                        <div class="alert-card-header">
+                            <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
+                            <span>1. Senso de Urgência</span>
+                        </div>
+                        <p>O golpista força você a tomar uma atitude "imediatamente" ou diz que "sua conta será bloqueada hoje", impedindo que você fale com seus filhos ou amigos antes.</p>
+                    </article>
+
+                    <!-- Sinal 2 -->
+                    <article class="alert-card">
+                        <div class="alert-card-header">
+                            <i class="fa-solid fa-user-secret" aria-hidden="true"></i>
+                            <span>2. Pedido de Segredo</span>
+                        </div>
+                        <p>Eles pedem insistentemente para você "não desligar o telefone" ou "não contar para ninguém" sobre aquela conversa ou procedimento.</p>
+                    </article>
+
+                    <!-- Sinal 3 -->
+                    <article class="alert-card">
+                        <div class="alert-card-header">
+                            <i class="fa-solid fa-circle-dollar-to-slot" aria-hidden="true"></i>
+                            <span>3. Prêmios que Caem do Céu</span>
+                        </div>
+                        <p>Mensagens de sorteios que você nunca se inscreveu ou promoções absurdamente baratas de marcas famosas em sites desconhecidos.</p>
+                    </article>
+
+                    <!-- Sinal 4 -->
+                    <article class="alert-card">
+                        <div class="alert-card-header">
+                            <i class="fa-solid fa-key" aria-hidden="true"></i>
+                            <span>4. Exigência de Dados ou Senhas</span>
+                        </div>
+                        <p>O pedido de fotos de documentos, senhas pessoais por mensagem, ou a insistência para digitar códigos de segurança enviados por SMS.</p>
+                    </article>
+                </div>
+
+                <div class="alert-box alert-danger">
+                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                    <div>
+                        <strong>Regra de Ouro:</strong> Bancos de verdade nunca ligam pedindo senha, foto de cartão ou transferência para "proteger" sua conta. Se pedirem isso, é golpe!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: DICAS IMPORTANTES DE SEGURANÇA -->
+        <section id="dicas-seguranca">
+            <h2 class="section-title">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                Dicas Essenciais de Segurança Digital
+            </h2>
+
+            <!-- WhatsApp -->
+            <article class="info-card">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div style="background-color: #dcfce7; color: #16a34a; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0;">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    </div>
+                    <h3 style="color: #1e3a8a;">WhatsApp (Mensagens de Parentes)</h3>
+                </div>
+                <p>Se um número desconhecido mandar mensagem com a foto do seu filho ou neto dizendo que "mudou de número" e precisa de dinheiro urgente: <strong>não faça PIX!</strong></p>
+                <div class="alert-box alert-success">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <div>
+                        <strong>Como agir:</strong> Desligue o WhatsApp e faça uma ligação de voz tradicional para o número de telefone antigo daquele parente para falar pessoalmente com ele.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Ligações Telefônicas -->
+            <article class="info-card">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div style="background-color: #fee2e2; color: #dc2626; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0;">
+                        <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
+                    </div>
+                    <h3 style="color: #1e3a8a;">Ligações de Falsas Centrais Bancárias</h3>
+                </div>
+                <p>Uma gravação ou pessoa muito educada telefona avisando que seu cartão foi clonado ou que há uma compra suspeita no valor de R$ 2.000 em andamento.</p>
+                <div class="alert-box alert-success">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <div>
+                        <strong>Como agir:</strong> Desligue a chamada imediatamente. Pegue o seu cartão plástico físico, localize o telefone escrito no verso dele e ligue você mesmo para a central do banco para tirar a dúvida.
+                    </div>
+                </div>
+            </article>
+
+            <!-- Senhas Seguras -->
+            <article class="info-card">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <div style="background-color: #fef3c7; color: #d97706; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0;">
+                        <i class="fa-solid fa-key" aria-hidden="true"></i>
+                    </div>
+                    <h3 style="color: #1e3a8a;">Uso de Senhas Fortes</h3>
+                </div>
+                <p>Evite usar como senha seu ano de nascimento, nome próprio ou sequências simples como "123456".</p>
+                <div class="alert-box alert-success">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <div>
+                        <strong>Dica valiosa:</strong> Crie senhas difíceis e anote-as em um caderno físico de papel que fique bem guardado em uma gaveta trancada da sua casa. Anotar no papel em casa é mais seguro do que salvar no próprio celular!
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- SEÇÃO 3: SEUS DIREITOS NA INTERNET -->
+        <section id="seus-direitos">
+            <h2 class="section-title">
+                <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+                Seus Direitos e Garantias no Ambiente Digital
+            </h2>
+            
+            <div class="info-card">
+                <p style="margin-bottom: 25px;">A internet possui leis muito rígidas no Brasil destinadas a proteger você de golpes, abusos e anúncios mentirosos. Seus direitos fundamentais incluem:</p>
+                
+                <ul class="rights-list" aria-label="Lista de Direitos Digitais">
+                    <!-- Direito 1: LGPD -->
+                    <li class="right-item">
+                        <div class="right-icon">
+                            <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+                        </div>
+                        <div class="right-content">
+                            <h4>Lei Geral de Proteção de Dados (LGPD)</h4>
+                            <p>As empresas não podem compartilhar ou comercializar seu nome, CPF ou número de celular com terceiros sem sua expressa autorização. Seus dados pertencem a você!</p>
+                        </div>
+                    </li>
+
+                    <!-- Direito 2: Direito de Arrependimento de Compras -->
+                    <li class="right-item">
+                        <div class="right-icon">
+                            <i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i>
+                        </div>
+                        <div class="right-content">
+                            <h4>Direito de Arrependimento (Em até 7 dias)</h4>
+                            <p>Comprou qualquer mercadoria em um site ou aplicativo e desistiu? Por lei, você pode devolver o produto e receber de volta 100% do dinheiro investido em até **7 dias** após a entrega, sem pagar frete nem explicar o motivo.</p>
+                        </div>
+                    </li>
+
+                    <!-- Direito 3: Estatuto do Idoso -->
+                    <li class="right-item">
+                        <div class="right-icon">
+                            <i class="fa-solid fa-hands-holding-child" aria-hidden="true"></i>
+                        </div>
+                        <div class="right-content">
+                            <h4>Combate ao Abuso Financeiro (Estatuto da Pessoa Idosa)</h4>
+                            <p>Anúncios de empréstimos, seguros ou cartões na internet direcionados a pessoas idosas precisam ser totalmente claros, sem termos difíceis ou induções ao erro. Contratar crédito sem sua assinatura expressa é fraude.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: TESTE SEU CONHECIMENTO (INTERATIVO COM DETAILS/SUMMARY - SEM JAVASCRIPT) -->
+        <section id="teste-treino">
+            <h2 class="section-title">
+                <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+                Treine seus Superpoderes (Testar Conhecimento)
+            </h2>
+            
+            <div class="quiz-container">
+                <div class="quiz-intro">
+                    <p style="font-size: 1.3rem;">Leia as situações do cotidiano abaixo e pense no que você faria. Depois, clique no grande botão azul de cada cenário para conferir se aquela atitude é segura ou perigosa!</p>
+                </div>
+
+                <!-- Caso 1 -->
+                <div class="scenario-details-wrapper">
+                    <details class="scenario-details">
+                        <summary>
+                            <span>Cenário 1: Mensagem do Neto Pedindo Dinheiro</span>
+                            <span class="summary-btn">
+                                <i class="fa-solid fa-eye" aria-hidden="true"></i> Revelar Resposta
+                            </span>
+                        </summary>
+                        <div class="scenario-content">
+                            <p class="scenario-text-desc"><strong>A Situação:</strong> Seu neto manda mensagem de um número desconhecido e diz que precisa de R$ 400 para consertar o pneu do carro. Como ele está com pressa, você decide fazer o PIX imediatamente.</p>
+                            
+                            <div class="alert-box alert-danger">
+                                <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Atitude PERIGOSA!</strong> Você não deve enviar dinheiro a números desconhecidos sob hipótese alguma. Sempre telefone primeiro para a voz tradicional da pessoa para garantir de que é de fato o seu neto.
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Caso 2 -->
+                <div class="scenario-details-wrapper">
+                    <details class="scenario-details">
+                        <summary>
+                            <span>Cenário 2: Ligação Automatizada do Banco</span>
+                            <span class="summary-btn">
+                                <i class="fa-solid fa-eye" aria-hidden="true"></i> Revelar Resposta
+                            </span>
+                        </summary>
+                        <div class="scenario-content">
+                            <p class="scenario-text-desc"><strong>A Situação:</strong> Você atende o telefone e uma mensagem gravada diz que uma compra suspeita de R$ 1.500 foi realizada. Você desconfia, desliga imediatamente o telefone e liga para o número que está atrás do seu cartão de crédito.</p>
+                            
+                            <div class="alert-box alert-success">
+                                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Atitude SEGURA!</strong> Parabéns, essa é a reação perfeita! Ao desligar e ligar por conta própria para o canal oficial, você corta completamente qualquer chance de fraude por linhas telefônicas falsas.
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Caso 3 -->
+                <div class="scenario-details-wrapper">
+                    <details class="scenario-details">
+                        <summary>
+                            <span>Cenário 3: SMS Avisando Sobre Prêmio Incrível</span>
+                            <span class="summary-btn">
+                                <i class="fa-solid fa-eye" aria-hidden="true"></i> Revelar Resposta
+                            </span>
+                        </summary>
+                        <div class="scenario-content">
+                            <p class="scenario-text-desc"><strong>A Situação:</strong> Chega uma mensagem de texto dizendo que você ganhou R$ 5.000 em uma campanha promocional de uma loja de departamentos muito famosa. O SMS pede para clicar em um endereço de link azul. Você ignora e apaga a mensagem.</p>
+                            
+                            <div class="alert-box alert-success">
+                                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Atitude SEGURA!</strong> Muito bem! Empresas não saem distribuindo prêmios por mensagem se você não participou ativamente de concursos. Apagar a mensagem protege seu aparelho contra vírus espiões.
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: BOTÕES DE AJUDA RÁPIDA E TELEFONES -->
+        <section class="emergency-section" id="ajuda-urgente">
+            <h3><i class="fa-solid fa-phone" aria-hidden="true"></i> Precisa de Orientação ou Sofreu Alguma Fraude?</h3>
+            <p style="font-size: 1.25rem;">Não tenha vergonha se tiver dúvidas. É sempre recomendável conversar com parentes, amigos ou ligar para canais oficiais de apoio governamental:</p>
+            
+            <div class="phone-buttons-container">
+                <a href="tel:100" class="phone-btn yellow" aria-label="Ligar para o Disque 100">
+                    <i class="fa-solid fa-phone-flip" aria-hidden="true"></i>
+                    Disque 100 (Apoio e Direitos Sociais)
+                </a>
+                <a href="tel:190" class="phone-btn" aria-label="Ligar para a Polícia 190">
+                    <i class="fa-solid fa-shield" aria-hidden="true"></i>
+                    Ligar 190 (Polícia Militar - em Emergências)
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>Guia Prático de Segurança Digital para a Melhor Idade</strong></p>
+        <p>Criado de maneira acessível com HTML5 e CSS3 nativos. Totalmente livre de scripts para máxima segurança do seu celular.</p>
+        <p>&copy; 2026 Navegação Protegida. Use a internet com tranquilidade!</p>
+    </footer>
+
+</body>
+</html>
