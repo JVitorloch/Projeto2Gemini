@@ -3,667 +3,1227 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Segurança Digital para a Terceira Idade - Guia Elegante e Prático</title>
-    
-    <!-- Ícones Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Fontes Acessíveis e Elegantes -->
+    <title>Proteção Digital - Aplicativo Interativo</title>
+    <!-- Fonte Google Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
+        /* ==========================================================================
+           VARIÁVEIS DE CORES NEUTRAS E ESTILOS GERAIS DE ACESSIBILIDADE
+           ========================================================================== */
         :root {
-            /* Paleta Verde Neutra e Elegante */
-            --primary-color: #1b382b;        /* Verde Floresta Escuro / Sofisticado */
-            --primary-hover: #12281e;        /* Verde Profundo */
-            --accent-color: #2e7d52;         /* Verde Esmeralda Suave */
-            --accent-light: #e8f3ed;        /* Mint Neutro Claro */
-            --accent-border: #b8d8c6;       /* Borda Verde Suave */
-            --bg-color: #f3f6f4;             /* Cinza-Verde Neve Super Macio */
-            --card-bg: #ffffff;             /* Branco puro */
-            --text-color: #1a261f;           /* Grafite Escuro com Toque Botânico */
-            --text-light: #485c50;          /* Verde Musgo Médio Legível */
-            
-            /* Status e Alertas com Tons Harmoniosos */
-            --success-color: #1e6b3f;        /* Verde Mineral */
-            --success-bg: #eaf5ee;
-            --success-border: #a3d9b5;
-            --danger-color: #922b2b;         /* Vinho Terracota Suave */
-            --danger-bg: #fdf2f2;
-            --danger-border: #f7c5c5;
-            --warning-color: #94580c;        /* Âmbar Dourado Neutro */
-            --warning-bg: #fffbf0;
-            --warning-border: #f7e3ad;
-            --focus-outline: #2e7d52;        /* Verde Destaque para Acessibilidade */
-            
-            --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-            --letter-spacing: normal;
-            --base-font-size: 18px;
-            --radius-lg: 18px;
-            --radius-md: 12px;
-            --shadow-subtle: 0 4px 20px -2px rgba(27, 56, 43, 0.05);
-            --shadow-hover: 0 10px 25px -3px rgba(27, 56, 43, 0.1);
+            --cor-fundo: #F4F7FA;
+            --cor-card: #FFFFFF;
+            --cor-primaria: #0F2537;
+            --cor-secundaria: #1E3A8A;
+            --cor-destaque: #2563EB;
+            --cor-destaque-hover: #1D4ED8;
+            --cor-sucesso: #15803D;
+            --cor-sucesso-fundo: #F0FDF4;
+            --cor-alerta: #B91C1C;
+            --cor-alerta-fundo: #FEF2F2;
+            --cor-aviso: #B45309;
+            --cor-aviso-fundo: #FFFBEB;
+            --cor-texto: #1E293B;
+            --cor-texto-suave: #475569;
+            --cor-borda: #E2E8F0;
+            --sombra-card: 0 10px 25px -5px rgba(15, 37, 55, 0.08), 0 8px 10px -6px rgba(15, 37, 55, 0.04);
+            --tamanho-fonte-base: 18px;
+            --raio-borda: 14px;
         }
 
-        html {
-            scroll-behavior: smooth;
-            font-size: var(--base-font-size);
+        /* MODO ALTO CONTRASTE */
+        body.alto-contraste {
+            --cor-fundo: #000000;
+            --cor-card: #121212;
+            --cor-primaria: #000000;
+            --cor-secundaria: #1E293B;
+            --cor-destaque: #3B82F6;
+            --cor-texto: #FFFFFF;
+            --cor-texto-suave: #E2E8F0;
+            --cor-borda: #475569;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: var(--font-family);
-            letter-spacing: var(--letter-spacing);
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-size: 1.2rem;
-            line-height: 1.8;
-            padding-bottom: 40px;
-            transition: background-color 0.3s, color 0.3s;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-size: var(--tamanho-fonte-base);
+            line-height: 1.6;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            padding-bottom: 60px;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        *:focus-visible {
-            outline: 4px solid var(--focus-outline) !important;
-            outline-offset: 3px !important;
-        }
-
-        .skip-link {
-            position: absolute;
-            top: -80px;
-            left: 10px;
-            background: var(--primary-color);
-            color: #ffffff;
-            padding: 12px 22px;
-            z-index: 9999;
-            font-weight: 700;
-            border-radius: 8px;
-            text-decoration: none;
-            transition: top 0.2s;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
-        }
-
-        .skip-link:focus {
-            top: 10px;
-        }
-
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
-
-        /* MODO ALTO CONTRASTE */
-        body.alto-contraste {
-            --primary-color: #ffff00;
-            --primary-hover: #e6e600;
-            --bg-color: #000000;
-            --card-bg: #121212;
-            --text-color: #ffffff;
-            --text-light: #e2e8f0;
-            --accent-light: #1e1e1e;
-            --success-color: #00ff00;
-            --success-bg: #052e16;
-            --success-border: #00ff00;
-            --danger-color: #ff3333;
-            --danger-bg: #450a0a;
-            --danger-border: #ff3333;
-            --warning-color: #ffff00;
-            --warning-bg: #422006;
-            --warning-border: #ffff00;
-            --focus-outline: #00ffff;
-        }
-
-        body.alto-contraste .hero-banner {
-            background: #000000 !important;
-            border-bottom: 3px solid #ffff00;
-        }
-
-        body.alto-contraste .accessibility-bar,
-        body.alto-contraste .nav-menu,
-        body.alto-contraste footer {
-            background-color: #000000 !important;
-            border-color: #ffff00 !important;
-        }
-
-        body.alto-contraste a, 
-        body.alto-contraste button,
-        body.alto-contraste h1,
-        body.alto-contraste h2,
-        body.alto-contraste h3,
-        body.alto-contraste h4 {
-            color: #ffff00 !important;
-        }
-
-        body.alto-contraste .info-card,
-        body.alto-contraste .alert-card,
-        body.alto-contraste .right-item,
-        body.alto-contraste .detector-box,
-        body.alto-contraste .quiz-card {
-            background-color: #121212 !important;
-            border-color: #ffffff !important;
-            color: #ffffff !important;
-        }
-
-        /* MODO DISLEXIA / LEITURA FÁCIL */
-        body.fonte-dislexia {
-            --font-family: 'Atkinson Hyperlegible', Arial, sans-serif;
-            --letter-spacing: 0.06em;
-            word-spacing: 0.12em;
-        }
-
-        /* MODO CURSOR AMPLIADO */
-        body.cursor-ampliado, body.cursor-ampliado * {
-            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24' fill='%231b382b' stroke='%23ffffff' stroke-width='2'%3E%3Cpath d='M3 3l7 18 3-7 7-3L3 3z'/%3E%3C/svg%3E"), auto !important;
-        }
-
-        .accessibility-bar {
-            background-color: #11251c;
-            color: #e8f3ed;
-            padding: 12px 20px;
-            text-align: center;
-            font-size: 0.95rem;
-            font-weight: 600;
+        /* ==========================================================================
+           BARRA DE CONTROLE DE ACESSIBILIDADE FIXA
+           ========================================================================== */
+        .barra-acessibilidade {
+            background-color: var(--cor-primaria);
+            color: #FFFFFF;
+            padding: 10px 16px;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
 
-        .barra-acessibilidade {
+        .conteiner-acessibilidade {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .grupo-botoes-acessibilidade {
             display: flex;
             gap: 8px;
             align-items: center;
             flex-wrap: wrap;
-            justify-content: center;
         }
 
-        .botao-controle {
-            background-color: #1b382b;
-            color: #e8f3ed;
-            border: 1px solid #38614c;
+        .btn-acessibilidade {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.3);
             padding: 8px 14px;
-            border-radius: 8px;
             font-size: 0.9rem;
             font-weight: 600;
+            border-radius: 8px;
             cursor: pointer;
+            transition: background-color 0.2s;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.2s ease;
         }
 
-        .botao-controle:hover {
-            background-color: #284e3c;
-            border-color: #558a6d;
+        .btn-acessibilidade:hover, .btn-acessibilidade:focus {
+            background-color: var(--cor-destaque);
+            outline: 2px solid #FFFFFF;
         }
 
-        .botao-controle.ativo {
-            background-color: #2e7d52;
-            border-color: #79c99a;
-            color: #ffffff;
-        }
-
-        select.botao-controle {
-            max-width: 220px;
-            background-color: #1b382b;
-            color: #e8f3ed;
-            border: 1px solid #38614c;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        select.botao-controle option {
-            background-color: #11251c;
-            color: #ffffff;
-        }
-
-        /* Destaque visual da fala */
-        .lendo-destaque {
-            background-color: #fef08a !important;
-            color: #11251c !important;
-            border-left: 6px solid #2e7d52 !important;
-            padding: 10px !important;
-            border-radius: 8px !important;
-            transition: all 0.3s ease;
-        }
-
-        body.alto-contraste .lendo-destaque {
-            background-color: #ffff00 !important;
-            color: #000000 !important;
-        }
-
-        .botao-leitura {
-            background-color: #2e7d52;
-            border-color: #5bb380;
-            color: #ffffff;
-        }
-
-        .botao-leitura.lendo {
-            background-color: #922b2b;
-            border-color: #f7c5c5;
-            animation: pulseSoft 1.5s infinite;
-        }
-
-        @keyframes pulseSoft {
-            0% { opacity: 1; }
-            50% { opacity: 0.85; }
-            100% { opacity: 1; }
-        }
-
-        .hero-banner {
-            background: linear-gradient(135deg, #11251c 0%, #1b382b 60%, #244a39 100%);
-            color: white;
-            padding: 60px 20px;
+        /* ==========================================================================
+           CABEÇALHO ESTILO APLICATIVO
+           ========================================================================== */
+        .cabecalho-app {
+            background: linear-gradient(135deg, #0F2537 0%, #1E3A8A 100%);
+            color: #FFFFFF;
+            padding: 32px 20px;
             text-align: center;
-            border-bottom: 3px solid #2e7d52;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            position: relative;
-            overflow: hidden;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
         }
 
-        /* Padrão decorativo de fundo sutil */
-        .hero-banner::before {
-            content: '';
-            position: absolute;
-            top: -50px;
-            right: -50px;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(46,125,82,0.25) 0%, rgba(0,0,0,0) 70%);
-            pointer-events: none;
-        }
-
-        .hero-content {
-            max-width: 920px;
+        .cabecalho-conteudo {
+            max-width: 800px;
             margin: 0 auto;
-            position: relative;
-            z-index: 2;
         }
 
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: rgba(232, 243, 237, 0.15);
-            border: 1px solid rgba(232, 243, 237, 0.3);
-            color: #d3e8dc;
+        .badge-app {
+            background-color: rgba(255, 255, 255, 0.18);
+            color: #93C5FD;
             padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.95rem;
-            font-weight: 600;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .titulo-app {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .subtitulo-app {
+            font-size: 1.1rem;
+            color: #E2E8F0;
             margin-bottom: 20px;
         }
 
-        .hero-banner h1 {
-            font-size: 2.5rem;
-            margin-bottom: 18px;
-            font-weight: 800;
-            color: #ffffff;
-            letter-spacing: -0.02em;
-            line-height: 1.25;
+        /* ==========================================================================
+           BARRA DE NAVEGAÇÃO DE ABAS (INTERATIVO)
+           ========================================================================== */
+        .conteiner-app {
+            max-width: 1000px;
+            margin: -20px auto 0;
+            padding: 0 16px;
         }
 
-        .hero-banner p {
-            font-size: 1.3rem;
-            margin-bottom: 32px;
-            color: #d3e8dc;
-            font-weight: 400;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
+        .navegacao-abas {
+            display: flex;
+            background-color: var(--cor-card);
+            padding: 8px;
+            border-radius: 16px;
+            box-shadow: var(--sombra-card);
+            border: 1px solid var(--cor-borda);
+            gap: 8px;
+            overflow-x: auto;
+            margin-bottom: 24px;
         }
 
-        .help-emergency-btn {
-            background-color: #922b2b;
-            color: #ffffff;
-            border: 2px solid #f7c5c5;
-            padding: 18px 36px;
-            font-size: 1.25rem;
+        .aba-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 14px 12px;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
             font-weight: 700;
-            border-radius: 14px;
+            color: var(--cor-texto-suave);
             cursor: pointer;
-            display: inline-flex;
+            transition: all 0.2s ease;
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            box-shadow: 0 6px 18px rgba(146, 43, 43, 0.35);
-            text-decoration: none;
-            transition: all 0.25s ease;
+            gap: 8px;
+            text-align: center;
         }
 
-        .help-emergency-btn:hover {
-            background-color: #782121;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(146, 43, 43, 0.45);
+        .aba-btn:hover {
+            background-color: rgba(37, 99, 235, 0.08);
+            color: var(--cor-destaque);
         }
 
-        .modal-fundo {
+        .aba-btn.ativa {
+            background-color: var(--cor-destaque);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        /* ==========================================================================
+           SEÇÕES E PAINÉIS DE CONTEÚDO
+           ========================================================================== */
+        .painel-aba {
             display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .painel-aba.ativo {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-ferramenta {
+            background-color: var(--cor-card);
+            border-radius: var(--raio-borda);
+            padding: 28px;
+            box-shadow: var(--sombra-card);
+            border: 1px solid var(--cor-borda);
+            margin-bottom: 24px;
+        }
+
+        .cabecalho-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid var(--cor-borda);
+            padding-bottom: 12px;
+        }
+
+        .cabecalho-card h2 {
+            font-size: 1.4rem;
+            color: var(--cor-primaria);
+        }
+
+        body.alto-contraste .cabecalho-card h2 {
+            color: #FFFFFF;
+        }
+
+        /* ==========================================================================
+           FERRAMENTA 1: SIMULADOR "É GOLPE OU SEGURO?"
+           ========================================================================== */
+        .simulador-conteiner {
+            background-color: var(--cor-fundo);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--cor-borda);
+            margin-top: 16px;
+        }
+
+        .simulacao-celular {
+            background-color: #075E54; /* Estilo WhatsApp */
+            color: #FFFFFF;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        .balao-mensagem {
+            background-color: #DCF8C6;
+            color: #000000;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .remetente-mensagem {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #075E54;
+            margin-bottom: 4px;
+        }
+
+        .botoes-simulador {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .btn-resposta {
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-golpe {
+            background-color: var(--cor-alerta);
+            color: #FFFFFF;
+        }
+
+        .btn-seguro {
+            background-color: var(--cor-sucesso);
+            color: #FFFFFF;
+        }
+
+        .btn-resposta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .resultado-simulacao {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        /* ==========================================================================
+           FERRAMENTA 2: ANALISADOR DE MENSAGENS SUSPEITAS
+           ========================================================================== */
+        .area-texto-analise {
+            width: 100%;
+            height: 120px;
+            padding: 14px;
+            font-size: 1rem;
+            border-radius: 10px;
+            border: 2px solid var(--cor-borda);
+            background-color: var(--cor-card);
+            color: var(--cor-texto);
+            resize: vertical;
+            font-family: inherit;
+            margin-bottom: 12px;
+        }
+
+        .area-texto-analise:focus {
+            outline: none;
+            border-color: var(--cor-destaque);
+        }
+
+        .exemplos-rapidos {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+
+        .btn-exemplo {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--cor-destaque);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-exemplo:hover {
+            background-color: var(--cor-destaque);
+            color: #FFFFFF;
+        }
+
+        /* ==========================================================================
+           FERRAMENTA 3: TESTADOR DE SEGURANÇA DE SENHA
+           ========================================================================== */
+        .campo-senha-conteiner {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .input-senha {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            border: 2px solid var(--cor-borda);
+            background-color: var(--cor-card);
+            color: var(--cor-texto);
+        }
+
+        .barra-forca-conteiner {
+            height: 10px;
+            background-color: var(--cor-borda);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .barra-forca-progresso {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+
+        /* ==========================================================================
+           CHECKLIST INTERATIVO DE PROTEÇÃO
+           ========================================================================== */
+        .lista-checklist {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .item-checklist {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            background-color: var(--cor-fundo);
+            border-radius: 10px;
+            border: 1px solid var(--cor-borda);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .item-checklist:hover {
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+
+        .item-checklist input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: var(--cor-destaque);
+        }
+
+        .item-checklist.concluido {
+            text-decoration: line-through;
+            opacity: 0.7;
+            background-color: var(--cor-sucesso-fundo);
+            border-color: var(--cor-sucesso);
+        }
+
+        .barra-progresso-geral {
+            height: 16px;
+            background-color: var(--cor-borda);
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+
+        .progresso-preenchimento {
+            height: 100%;
+            width: 0%;
+            background-color: var(--cor-sucesso);
+            transition: width 0.4s ease;
+        }
+
+        /* ==========================================================================
+           DICAS E DIREITOS COM BUSCA INTERATIVA
+           ========================================================================== */
+        .campo-busca {
+            width: 100%;
+            padding: 12px 18px;
+            font-size: 1rem;
+            border-radius: 10px;
+            border: 2px solid var(--cor-borda);
+            margin-bottom: 20px;
+            background-color: var(--cor-card);
+            color: var(--cor-texto);
+        }
+
+        .grade-dicas-app {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .cartao-dica-interativo {
+            background-color: var(--cor-fundo);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 5px solid var(--cor-destaque);
+            border: 1px solid var(--cor-borda);
+            border-left-width: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cartao-dica-interativo h3 {
+            font-size: 1.15rem;
+            color: var(--cor-primaria);
+            margin-bottom: 8px;
+        }
+
+        body.alto-contraste .cartao-dica-interativo h3 {
+            color: #FFFFFF;
+        }
+
+        .btn-ouvir-dica {
+            margin-top: 14px;
+            background-color: transparent;
+            color: var(--cor-destaque);
+            border: 1px solid var(--cor-destaque);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            align-self: flex-start;
+        }
+
+        .btn-ouvir-dica:hover {
+            background-color: var(--cor-destaque);
+            color: #FFFFFF;
+        }
+
+        /* ==========================================================================
+           BOTAO AJUDA DE EMERGENCIA E MODAL
+           ========================================================================== */
+        .btn-emergencia-flutuante {
             position: fixed;
-            z-index: 2000;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--cor-alerta);
+            color: #FFFFFF;
+            padding: 14px 22px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 800;
+            border: none;
+            box-shadow: 0 6px 20px rgba(185, 28, 28, 0.4);
+            cursor: pointer;
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-emergencia-flutuante:hover {
+            transform: scale(1.05);
+            background-color: #991B1B;
+        }
+
+        /* ESTRUTURA DO MODAL REQUISITADA */
+        .modal-fundo {
+            display: none; /* Controlado via JS */
+            position: fixed;
+            z-index: 1000;
             left: 0;
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(17, 37, 28, 0.88);
-            backdrop-filter: blur(6px);
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
             overflow-y: auto;
         }
 
         .modal-conteudo {
-            background-color: var(--card-bg);
-            border: 2px solid var(--accent-border);
-            border-radius: 20px;
-            max-width: 700px;
-            width: 100%;
-            padding: 35px;
-            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.25);
-            text-align: center;
-            animation: fadeIn 0.25s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
+            position: relative;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 90%;
+            width: 600px;
+            margin: 0 !important;
+            background-color: var(--cor-card);
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 1px solid var(--cor-borda);
         }
 
         .modal-conteudo h2 {
-            color: var(--danger-color);
-            font-size: 1.9rem;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            font-weight: 800;
+            color: var(--cor-alerta);
+            margin-bottom: 12px;
+            font-size: 1.6rem;
         }
 
-        .modal-conteudo ol {
-            padding: 15px 25px;
-            text-align: left;
-            margin-bottom: 25px;
-        }
-
-        .modal-conteudo li {
-            margin-bottom: 16px;
-            font-size: 1.15rem;
-            color: var(--text-color);
-        }
-
-        .phone-buttons-container {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-top: 22px;
-        }
-
-        .phone-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background-color: #922b2b;
-            color: white;
-            font-size: 1.15rem;
-            font-weight: 700;
-            padding: 14px 26px;
+        ol {
+            padding: 40px;
+            background-color: var(--cor-fundo);
             border-radius: 12px;
-            text-decoration: none;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            transition: all 0.2s ease;
+            margin: 16px 0;
         }
 
-        .phone-btn.yellow {
-            background-color: #94580c;
+        ol li {
+            margin-bottom: 12px;
+            font-size: 1rem;
         }
 
-        .phone-btn:hover {
-            transform: translateY(-2px);
+        .botao-ajuda {
+            background-color: var(--cor-destaque);
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .botao-ajuda:hover {
+            background-color: var(--cor-destaque-hover);
         }
 
         .botao-fechar {
-            background-color: var(--primary-color);
-            border-color: var(--accent-border);
-            margin-top: 25px;
-            padding: 12px 28px;
-            font-size: 1.1rem;
+            background-color: var(--cor-texto-suave);
         }
 
-        .nav-menu {
-            background-color: #ffffff;
-            border-bottom: 1px solid var(--accent-border);
+        .botao-fechar:hover {
+            background-color: var(--cor-texto);
+        }
+
+        /* BOTÃO AÇÃO PADRÃO */
+        .btn-acao {
+            background-color: var(--cor-destaque);
+            color: #FFFFFF;
+            border: none;
             padding: 12px 20px;
-            position: sticky;
-            top: 50px;
-            z-index: 999;
-            box-shadow: 0 4px 12px rgba(27, 56, 43, 0.04);
-        }
-
-        .nav-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .nav-link {
-            color: var(--primary-color);
-            text-decoration: none;
+            font-size: 1rem;
             font-weight: 700;
-            padding: 10px 18px;
-            border-radius: 10px;
-            border: 1px solid var(--accent-border);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-            font-size: 1.05rem;
-            background-color: var(--accent-light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
         }
 
-        .nav-link:hover {
-            background-color: var(--primary-color);
-            color: #ffffff;
-            border-color: var(--primary-color);
+        .btn-acao:hover {
+            background-color: var(--cor-destaque-hover);
         }
 
-        .search-bar-container {
-            max-width: 1000px;
-            margin: 30px auto 10px auto;
-            padding: 0 20px;
+        /* RESPONSIVIDADE */
+        @media (max-width: 640px) {
+            .botoes-simulador {
+                grid-template-columns: 1fr;
+            }
+
+            .titulo-app {
+                font-size: 1.5rem;
+            }
+
+            .card-ferramenta {
+                padding: 18px;
+            }
+
+            ol {
+                padding: 24px 24px 24px 36px;
+            }
+
+            .btn-emergencia-flutuante {
+                bottom: 12px;
+                right: 12px;
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE ACESSIBILIDADE FIXA -->
+    <nav class="barra-acessibilidade" aria-label="Controles de Acessibilidade">
+        <div class="conteiner-acessibilidade">
+            <span style="font-weight: 700;">Acessibilidade:</span>
+            <div class="grupo-botoes-acessibilidade">
+                <button class="btn-acessibilidade" onclick="alterarFonte(2)" title="Aumentar texto">A+ Aumentar</button>
+                <button class="btn-acessibilidade" onclick="alterarFonte(-2)" title="Diminuir texto">A- Diminuir</button>
+                <button class="btn-acessibilidade" onclick="alternarContraste()" title="Mudar contraste">👁️ Alto Contraste</button>
+                <button class="btn-acessibilidade" id="btn-voz-global" onclick="alternarLeituraVozGlobal()" title="Ler texto na tela">🔊 Leitura Geral</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CABEÇALHO DO APLICATIVO -->
+    <header class="cabecalho-app">
+        <div class="cabecalho-conteudo">
+            <span class="badge-app">Aplicativo Interativo</span>
+            <h1 class="titulo-app">Guia Prático de Proteção Digital</h1>
+            <p class="subtitulo-app">Simule situações, teste suas senhas e navegue com total segurança.</p>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO E FERRAMENTAS DO APP -->
+    <div class="conteiner-app">
+
+        <!-- NAVEGAÇÃO DE ABAS INTERATIVAS -->
+        <nav class="navegacao-abas" aria-label="Navegação do Aplicativo">
+            <button class="aba-btn ativa" onclick="mudarAba('simulador', this)">
+                🎯 Simulador
+            </button>
+            <button class="aba-btn" onclick="mudarAba('analisador', this)">
+                🔍 Verificador
+            </button>
+            <button class="aba-btn" onclick="mudarAba('senhas', this)">
+                🔑 Testar Senha
+            </button>
+            <button class="aba-btn" onclick="mudarAba('checklist', this)">
+                ✅ Meu Progresso
+            </button>
+            <button class="aba-btn" onclick="mudarAba('guias', this)">
+                📚 Dicas e Leis
+            </button>
+        </nav>
+
+        <!-- ABA 1: SIMULADOR DE GOLPES -->
+        <div id="aba-simulador" class="painel-aba ativo">
+            <section class="card-ferramenta">
+                <div class="cabecalho-card">
+                    <span style="font-size: 1.8rem;">🎮</span>
+                    <h2>Simulador: "É Golpe ou é Seguro?"</h2>
+                </div>
+                <p>Analise o caso abaixo simulado como uma mensagem real. Diga se você acha que é golpe ou uma mensagem segura:</p>
+
+                <div class="simulador-conteiner">
+                    <div class="simulacao-celular">
+                        <div class="remetente-mensagem" id="sim-remetente">📱 Número Desconhecido</div>
+                        <div class="balao-mensagem" id="sim-texto-mensagem">
+                            "Oi mãe, troquei de número! Adiciona esse novo. Preciso que você pague uma conta urgente pra mim de R$ 850,00 no Pix. Clica no link ou me manda o valor agora!"
+                        </div>
+                    </div>
+
+                    <div class="botoes-simulador">
+                        <button class="btn-resposta btn-golpe" onclick="responderSimulacao(true)">
+                            🚨 É GOLPE!
+                        </button>
+                        <button class="btn-resposta btn-seguro" onclick="responderSimulacao(false)">
+                            ✅ É SEGURO
+                        </button>
+                    </div>
+
+                    <div id="sim-resultado" class="resultado-simulacao"></div>
+
+                    <div style="margin-top: 16px; text-align: right;">
+                        <button class="btn-acao" onclick="proximoCenarioSimulacao()" style="font-size: 0.9rem;">Proximo Cenário ➡️</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ABA 2: ANALISADOR DE MENSAGENS -->
+        <div id="aba-analisador" class="painel-aba">
+            <section class="card-ferramenta">
+                <div class="cabecalho-card">
+                    <span style="font-size: 1.8rem;">🔍</span>
+                    <h2>Analisador de Mensagens Suspeitas</h2>
+                </div>
+                <p>Cole ou digite aqui uma mensagem que você recebeu no WhatsApp ou SMS para verificar sinais de perigo:</p>
+                
+                <div class="exemplos-rapidos">
+                    <span style="font-size: 0.85rem; font-weight: bold;">Exemplos para testar:</span>
+                    <button class="btn-exemplo" onclick="usarExemploMensagem(1)">Compra no Cartão</button>
+                    <button class="btn-exemplo" onclick="usarExemploMensagem(2)">Premiação Pix</button>
+                    <button class="btn-exemplo" onclick="usarExemploMensagem(3)">Aviso do Banco</button>
+                </div>
+
+                <textarea id="texto-analise" class="area-texto-analise" placeholder="Digite ou cole a mensagem suspeita aqui..."></textarea>
+                
+                <button class="btn-acao" onclick="analisarMensagem()">🔎 Analisar Mensagem Agora</button>
+
+                <div id="resultado-analise" style="margin-top: 20px; display: none;"></div>
+            </section>
+        </div>
+
+        <!-- ABA 3: TESTADOR DE SENHAS -->
+        <div id="aba-senhas" class="painel-aba">
+            <section class="card-ferramenta">
+                <div class="cabecalho-card">
+                    <span style="font-size: 1.8rem;">🔑</span>
+                    <h2>Testador de Segurança de Senhas</h2>
+                </div>
+                <p>Digite um exemplo de senha abaixo (<strong>nunca use sua senha real</strong>) para aprender como criar uma senha forte e difícil de ser adivinhada por golpistas:</p>
+
+                <div style="margin-top: 20px;">
+                    <div class="campo-senha-conteiner">
+                        <input type="text" id="input-senha-teste" class="input-senha" placeholder="Ex: Maria1955 ou R$gatos2024" oninput="avaliarSenha(this.value)">
+                    </div>
+
+                    <div class="barra-forca-conteiner">
+                        <div id="barra-senha" class="barra-forca-progresso"></div>
+                    </div>
+
+                    <div id="feedback-senha" style="font-weight: bold; margin-bottom: 12px;">Digite uma senha para testar.</div>
+
+                    <div id="dicas-senha-lista" style="font-size: 0.95rem; background-color: var(--cor-fundo); padding: 14px; border-radius: 8px;">
+                        📌 <strong>Regras para uma senha 5 estrelas:</strong>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>Pelo menos 8 caracteres.</li>
+                            <li>Misture letras maiúsculas e minúsculas.</li>
+                            <li>Inclua pelo menos um número.</li>
+                            <li>Use um símbolo especial (como @, #, $ ou %).</li>
+                            <li>Não use sua data de nascimento ou nomes próprios.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ABA 4: CHECKLIST INTERATIVO -->
+        <div id="aba-checklist" class="painel-aba">
+            <section class="card-ferramenta">
+                <div class="cabecalho-card">
+                    <span style="font-size: 1.8rem;">🛡️</span>
+                    <h2>Checklist de Proteção Digital</h2>
+                </div>
+                <p>Marque as ações de segurança que você já realizou para acompanhar seu nível de proteção:</p>
+
+                <div style="margin-top: 16px;">
+                    <strong>Seu Nível de Proteção:</strong>
+                    <div class="barra-progresso-geral">
+                        <div id="progresso-checklist" class="progresso-preenchimento"></div>
+                    </div>
+                    <span id="texto-progresso-checklist" style="font-size: 0.9rem; font-weight: bold;">0 de 5 tarefas concluídas (0%)</span>
+                </div>
+
+                <ul class="lista-checklist" style="margin-top: 20px;">
+                    <li class="item-checklist" onclick="alternarChecklist(this)">
+                        <input type="checkbox" onchange="atualizarProgressoChecklist()">
+                        <div>
+                            <strong>Verificação em Duas Etapas no WhatsApp:</strong>
+                            <p style="font-size: 0.85rem; color: var(--cor-texto-suave);">Ativei a senha de 6 dígitos nas configurações do aplicativo.</p>
+                        </div>
+                    </li>
+                    <li class="item-checklist" onclick="alternarChecklist(this)">
+                        <input type="checkbox" onchange="atualizarProgressoChecklist()">
+                        <div>
+                            <strong>Sem Senhas em Papelotes:</strong>
+                            <p style="font-size: 0.85rem; color: var(--cor-texto-suave);">Não deixo senhas anotadas dentro da carteira ou atrás do celular.</p>
+                        </div>
+                    </li>
+                    <li class="item-checklist" onclick="alternarChecklist(this)">
+                        <input type="checkbox" onchange="atualizarProgressoChecklist()">
+                        <div>
+                            <strong>Confirmação de Identidade por Chamada:</strong>
+                            <p style="font-size: 0.85rem; color: var(--cor-texto-suave);">Combinei de sempre ligar para um parente caso receba pedido de Pix.</p>
+                        </div>
+                    </li>
+                    <li class="item-checklist" onclick="alternarChecklist(this)">
+                        <input type="checkbox" onchange="atualizarProgressoChecklist()">
+                        <div>
+                            <strong>Cuidado com Redes Wi-Fi Públicas:</strong>
+                            <p style="font-size: 0.85rem; color: var(--cor-texto-suave);">Evito abrir aplicativo de banco em redes Wi-Fi de praças ou restaurantes.</p>
+                        </div>
+                    </li>
+                    <li class="item-checklist" onclick="alternarChecklist(this)">
+                        <input type="checkbox" onchange="atualizarProgressoChecklist()">
+                        <div>
+                            <strong>Bloqueio de Tela Ativo:</strong>
+                            <p style="font-size: 0.85rem; color: var(--cor-texto-suave);">Meu celular exige biometria ou senha de desenho para ser desbloqueado.</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- ABA 5: GUIAS E DIREITOS NA INTERNET -->
+        <div id="aba-guias" class="painel-aba">
+            <section class="card-ferramenta">
+                <div class="cabecalho-card">
+                    <span style="font-size: 1.8rem;">📚</span>
+                    <h2>Dicas de Segurança e Direitos Legais</h2>
+                </div>
+                <p>Pesquise um assunto ou leia os seus direitos garantidos por lei no ambiente virtual:</p>
+
+                <input type="text" id="input-busca-dicas" class="campo-busca" placeholder="🔍 Digite para buscar (ex: Pix, Leis, WhatsApp, Cartão)..." oninput="filtrarDicas(this.value)">
+
+                <div class="grade-dicas-app" id="conteiner-dicas-cards">
+                    <!-- CARD 1 -->
+                    <div class="cartao-dica-interativo" data-keywords="lgpd privacidade dados lei">
+                        <div>
+                            <h3>⚖️ LGPD - Seus Dados Protegidos</h3>
+                            <p>A Lei Geral de Proteção de Dados garante que empresas não podem vender ou compartilhar seu CPF e telefone sem permissão explícita.</p>
+                        </div>
+                        <button class="btn-ouvir-dica" onclick="ouvirTexto('LGPD: A Lei Geral de Proteção de Dados garante que empresas não podem vender ou compartilhar seu CPF e telefone sem permissão.')">🔊 Ouvir Dica</button>
+                    </div>
+
+                    <!-- CARD 2 -->
+                    <div class="cartao-dica-interativo" data-keywords="marco civil internet direitos privacidade">
+                        <div>
+                            <h3>🌐 Marco Civil da Internet</h3>
+                            <p>Funciona como a constituição da rede no Brasil, assegurando liberdade de expressão, neutralidade e proteção da sua vida privada.</p>
+                        </div>
+                        <button class="btn-ouvir-dica" onclick="ouvirTexto('Marco Civil da Internet: Funciona como a constituição da rede no Brasil, assegurando liberdade de expressão e proteção da vida privada.')">🔊 Ouvir Dica</button>
+                    </div>
+
+                    <!-- CARD 3 -->
+                    <div class="cartao-dica-interativo" data-keywords="compras consumidor arrependimento 7 dias">
+                        <div>
+                            <h3>🛍️ Direito de Arrependimento (7 Dias)</h3>
+                            <p>Comprou algo pela internet e se arrependeu? O Código de Defesa do Consumidor garante devolução do dinheiro em até 7 dias após a entrega.</p>
+                        </div>
+                        <button class="btn-ouvir-dica" onclick="ouvirTexto('Direito de Arrependimento: Comprou algo pela internet e se arrependeu? Você tem 7 dias para devolver e receber o dinheiro de volta.')">🔊 Ouvir Dica</button>
+                    </div>
+
+                    <!-- CARD 4 -->
+                    <div class="cartao-dica-interativo" data-keywords="whatsapp codigo sms verificacao">
+                        <div>
+                            <h3>📲 Nunca Compartilhe Códigos SMS</h3>
+                            <p>Nenhuma empresa séria pede o código de 6 dígitos que chega no seu SMS. Ele serve para clonar seu WhatsApp.</p>
+                        </div>
+                        <button class="btn-ouvir-dica" onclick="ouvirTexto('Nunca compartilhe códigos que chegam por SMS. Eles servem para golpistas clonarem suas contas.')">🔊 Ouvir Dica</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </div> <!-- FIM CONTEINER APP -->
+
+    <!-- BOTÃO DE EMERGÊNCIA -->
+    <button class="btn-emergencia-flutuante" onclick="abreModal()">
+        🆘 Ajuda Rápida de Emergência
+    </button>
+
+    <!-- ESTRUTURA DO MODAL (REQUISITADA NO PROJETO) -->
+    <div class="modal-fundo" id="modal-ajuda-fundo">
+        <div class="modal-conteudo">
+            <h2>Central de Ajuda de Emergência</h2>
+            <p>Se você suspeita que caiu em um golpe ou fez uma transferência indevida, siga estes passos imediatamente:</p>
+            
+            <ol>
+                <li><strong>Ligue para seu Banco:</strong> Peça o bloqueio imediato da conta e o acionamento do MED (Mecanismo Especial de Devolução do Pix).</li>
+                <li><strong>Avise seus Familiares:</strong> Peça para um parente confirmar suas contas e avisar os amigos para não aceitarem pedidos de dinheiro.</li>
+                <li><strong>Faça um Boletim de Ocorrência:</strong> Registre na Delegacia Eletrônica da Polícia Civil do seu estado.</li>
+                <li><strong>Ligue 190 (Polícia) ou Disque 100:</strong> Para orientações diretas sobre violação de direitos do idoso.</li>
+            </ol>
+
+            <div style="text-align: right;">
+                <button class="botao-ajuda botao-fechar">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT DO APLICATIVO -->
+    <script>
+        // ==========================================================================
+        // 1. GERENCIAMENTO DO MODAL DE AJUDA
+        // ==========================================================================
+        let btnAjuda = document.querySelector(".botao-ajuda");
+        let btnFechar = document.querySelector(".botao-fechar");
+        let modal = document.querySelector(".modal-fundo");
+
+        function abreModal() {
+            modal.style.display = "block";
+            document.body.style.overflow = "hidden";
         }
 
-        .search-box {
-            position: relative;
-            display: flex;
-            align-items: center;
+        function fechaModal() {
+            modal.style.display = "none";
+            document.body.style.overflow = "auto";
         }
 
-        .search-box input {
-            width: 100%;
-            padding: 18px 20px 18px 54px;
-            font-size: 1.2rem;
-            border: 2px solid var(--accent-border);
-            border-radius: 14px;
-            background-color: #ffffff;
-            color: var(--text-color);
-            box-shadow: var(--shadow-subtle);
-            transition: border-color 0.2s;
+        if (btnAjuda) btnAjuda.addEventListener("click", abreModal);
+        if (btnFechar) btnFechar.addEventListener("click", fechaModal);
+
+        window.addEventListener("click", function(e) {
+            if (e.target === modal) fechaModal();
+        });
+
+        // ==========================================================================
+        // 2. NAVEGAÇÃO DE ABAS
+        // ==========================================================================
+        function mudarAba(nomeAba, elementoBotao) {
+            // Oculta todas as abas
+            document.querySelectorAll(".painel-aba").forEach(painel => {
+                painel.classList.remove("ativo");
+            });
+
+            // Remove classe ativa de todos os botões
+            document.querySelectorAll(".aba-btn").forEach(btn => {
+                btn.classList.remove("ativa");
+            });
+
+            // Ativa a aba e o botão selecionado
+            document.getElementById("aba-" + nomeAba).classList.add("ativo");
+            elementoBotao.classList.add("ativa");
         }
 
-        .search-box input:focus {
-            border-color: var(--accent-color);
+        // ==========================================================================
+        // 3. ACESSIBILIDADE (FONTE, CONTRASTE E SÍNTESE DE VOZ)
+        // ==========================================================================
+        let tamanhoFonte = 18;
+
+        function alterarFonte(delta) {
+            tamanhoFonte += delta;
+            if (tamanhoFonte < 14) tamanhoFonte = 14;
+            if (tamanhoFonte > 26) tamanhoFonte = 26;
+            document.documentElement.style.setProperty('--tamanho-fonte-base', tamanhoFonte + 'px');
         }
 
-        .search-box i {
-            position: absolute;
-            left: 20px;
-            font-size: 1.3rem;
-            color: var(--text-light);
+        function alternarContraste() {
+            document.body.classList.toggle("alto-contraste");
         }
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 20px;
+        function ouvirTexto(texto) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Cancela falas anteriores
+                let mensagem = new SpeechSynthesisUtterance(texto);
+                mensagem.lang = 'pt-BR';
+                mensagem.rate = 0.9; // Velocidade tranquila
+                window.speechSynthesis.speak(mensagem);
+            }
         }
 
-        .section-title {
-            font-size: 1.85rem;
-            color: var(--primary-color);
-            margin-top: 40px;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            border-bottom: 3px solid var(--accent-border);
-            padding-bottom: 12px;
-            scroll-margin-top: 130px;
-            font-weight: 800;
+        let lendoGeral = false;
+        function alternarLeituraVozGlobal() {
+            let btn = document.getElementById("btn-voz-global");
+            if (!('speechSynthesis' in window)) return;
+
+            if (lendoGeral) {
+                window.speechSynthesis.cancel();
+                lendoGeral = false;
+                btn.innerHTML = "🔊 Leitura Geral";
+            } else {
+                let abaAtiva = document.querySelector(".painel-aba.ativo");
+                let texto = abaAtiva ? abaAtiva.innerText : document.body.innerText;
+                ouvirTexto(texto);
+                lendoGeral = true;
+                btn.innerHTML = "⏹️ Parar Leitura";
+            }
         }
 
-        .info-card {
-            background: var(--card-bg);
-            border: 1px solid var(--accent-border);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-            margin-bottom: 32px;
-            box-shadow: var(--shadow-subtle);
-            transition: box-shadow 0.25s ease;
+        // ==========================================================================
+        // 4. LÓGICA DO SIMULADOR "É GOLPE OU SEGURO?"
+        // ==========================================================================
+        const cenariosSimulador = [
+            {
+                remetente: "📱 WhatsApp - Contato Desconhecido",
+                texto: '"Oi mãe, troquei de número! Adiciona esse novo. Preciso que você pague uma conta urgente pra mim de R$ 850,00 no Pix. Clica no link ou me manda o valor agora!"',
+                eGolpe: true,
+                explicacao: "<strong>🚨 É GOLPE!</strong> Golpistas usam fotos de parentes em números novos alegando emergência para exigir dinheiro rápido via Pix. Ligue sempre no número antigo para confirmar!"
+            },
+            {
+                remetente: "📩 SMS - Banco do Brasil",
+                texto: '"BB Informa: Pontos do seu cartão vão expirar hoje! Clique em bb-pontos-resgate.com para não perder."',
+                eGolpe: true,
+                explicacao: "<strong>🚨 É GOLPE!</strong> Bancos não mandam links por SMS exigindo cadastro imediato para pontos. O endereço do site não pertence ao banco oficial."
+            },
+            {
+                remetente: "📱 WhatsApp - Farmácia da Bairro",
+                texto: '"Olá Dona Maria! Seu remédio de uso contínuo já está disponível para retirada na nossa loja fisíca. Ficamos abertos até às 18h."',
+                eGolpe: false,
+                explicacao: "<strong>✅ É SEGURO!</strong> A mensagem não pede dados sigilosos, senhas, Pix emergencial e nem contém links suspeitos."
+            }
+        ];
+
+        let cenarioAtual = 0;
+
+        function carregarCenarioSimulador() {
+            let cenario = cenariosSimulador[cenarioAtual];
+            document.getElementById("sim-remetente").innerText = cenario.remetente;
+            document.getElementById("sim-texto-mensagem").innerText = cenario.texto;
+            let res = document.getElementById("sim-resultado");
+            res.style.display = "none";
         }
 
-        .info-card:hover {
-            box-shadow: var(--shadow-hover);
+        function responderSimulacao(escolheuGolpe) {
+            let cenario = cenariosSimulador[cenarioAtual];
+            let res = document.getElementById("sim-resultado");
+            res.style.display = "block";
+
+            if (escolheuGolpe === cenario.eGolpe) {
+                res.style.backgroundColor = "var(--cor-sucesso-fundo)";
+                res.style.color = "var(--cor-sucesso)";
+                res.style.border = "1px solid var(--cor-sucesso)";
+                res.innerHTML = "🎯 <strong>Parabéns, você acertou!</strong><br>" + cenario.explicacao;
+            } else {
+                res.style.backgroundColor = "var(--cor-alerta-fundo)";
+                res.style.color = "var(--cor-alerta)";
+                res.style.border = "1px solid var(--cor-alerta)";
+                res.innerHTML = "⚠️ <strong>Atenção! Cuidado:</strong><br>" + cenario.explicacao;
+            }
         }
 
-        /* Estilo da Ilustração Visual e do Cabeçalho dos Cards */
-        .card-visual-wrapper {
-            display: flex;
-            gap: 24px;
-            align-items: center;
-            margin-bottom: 20px;
+        function proximoCenarioSimulacao() {
+            cenarioAtual = (cenarioAtual + 1) % cenariosSimulador.length;
+            carregarCenarioSimulador();
         }
 
-        .card-header-flex {
-            display: flex; 
-            align-items: center; 
-            gap: 16px; 
-            flex-grow: 1;
+        // ==========================================================================
+        // 5. LÓGICA DO ANALISADOR DE MENSAGENS
+        // ==========================================================================
+        function usarExemploMensagem(num) {
+            let txt = "";
+            if (num === 1) txt = "Compra aprovada no seu cartão no valor de R$ 2.499,00 na loja Eletro. Caso não reconheça, ligue para 0800 123 4567 imediatamente.";
+            if (num === 2) txt = "Parabéns! Você foi contemplado no sorteio de R$ 10.000,00 no Pix! Para receber, clique aqui no link e digite seu CPF e senha.";
+            if (num === 3) txt = "Prezado cliente, seu acesso ao aplicativo do banco expirou. Atualize seus dados no site para evitar o bloqueio da conta.";
+
+            document.getElementById("texto-analise").value = txt;
         }
 
-        .icon-circle {
-            width: 60px; 
-            height: 60px; 
-            border-radius: 16px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            font-size: 1.75rem; 
-            flex-shrink: 0;
+        function analisarMensagem() {
+            let texto = document.getElementById("texto-analise").value.toLowerCase();
+            let res = document.getElementById("resultado-analise");
+            res.style.display = "block";
+
+            if (!texto.trim()) {
+                res.style.backgroundColor = "var(--cor-aviso-fundo)";
+                res.style.color = "var(--cor-aviso)";
+                res.innerHTML = "Por favor, digite ou cole uma mensagem antes de analisar.";
+                return;
+            }
+
+            let palavrasPerigo = ["urgente", "bloquead", "expirou", "0800", "clique", "link", "pix", "senha", "confirmar", "sorteio", "premiad"];
+            let contagemPerigo = 0;
+
+            palavrasPerigo.forEach(palavra => {
+                if (texto.includes(palavra)) contagemPerigo++;
+            });
+
+            if (contagemPerigo >= 2) {
+                res.style.backgroundColor = "var(--cor-alerta-fundo)";
+                res.style.color = "var(--cor-alerta)";
+                res.style.border = "1px solid var(--cor-alerta)";
+                res.style.padding = "16px";
+                res.style.borderRadius = "10px";
+                res.innerHTML = "🚨 <strong>ALTO RISCO DE GOLPE DETECTADO!</strong><br>Identificamos palavras de pressão ou urgência comuns em fraudes. Não clique em links e não ligue para telefones indicados nessa mensagem!";
+            } else {
+                res.style.backgroundColor = "var(--cor-sucesso-fundo)";
+                res.style.color = "var(--cor-sucesso)";
+                res.style.border = "1px solid var(--cor-sucesso)";
+                res.style.padding = "16px";
+                res.style.borderRadius = "10px";
+                res.innerHTML = "✅ <strong>BAIXO RISCO DETECTADO.</strong><br>A mensagem aparenta não conter os gatilhos comuns de urgência ou solicitação direta de dados sensíveis. Mas permaneça atento!";
+            }
         }
 
-        .icon-whatsapp { background-color: #eaf5ee; color: #1e6b3f; border: 1px solid #a3d9b5; }
-        .icon-phone { background-color: #fdf2f2; color: #922b2b; border: 1px solid #f7c5c5; }
-        .icon-card { background-color: #f0f7f4; color: #1b382b; border: 1px solid #b8d8c6; }
-        .icon-inss { background-color: #fffbf0; color: #94580c; border: 1px solid #f7e3ad; }
+        // ==========================================================================
+        // 6. LÓGICA DO TESTADOR DE SENHAS
+        // ==========================================================================
+        function avaliarSenha(senha) {
+            let barra = document.getElementById("barra-senha");
+            let feedback = document.getElementById("feedback-senha");
 
-        .card-header-flex h3 { color: var(--primary-color); font-weight: 800; font-size: 1.45rem; }
+            if (!senha) {
+                barra.style.width = "0%";
+                feedback.innerText = "Digite uma senha para testar.";
+                return;
+            }
 
-        /* Ilustração SVG Incorporada nos Cards */
-        .svg-illustration {
-            width: 90px;
-            height: 90px;
-            flex-shrink: 0;
+            let pontos = 0;
+            if (senha.length >= 8) pontos += 25;
+            if (/[A-Z]/.test(senha)) pontos += 25;
+            if (/[0-9]/.test(senha)) pontos += 25;
+            if (/[^A-Za-z0-9]/.test(senha)) pontos += 25;
+
+            barra.style.width = pontos + "%";
+
+            if (pontos <= 25) {
+                barra.style.backgroundColor = "var(--cor-alerta)";
+                feedback.innerText = "🔴 Senha Muito Fraca - Fique atento!";
+                feedback.style.color = "var(--cor-alerta)";
+            } else if (pontos <= 50) {
+                barra.style.backgroundColor = "var(--cor-aviso)";
+                feedback.innerText = "🟡 Senha Fraca - Adicione números e símbolos.";
+                feedback.style.color = "var(--cor-aviso)";
+            } else if (pontos <= 75) {
+                barra.style.backgroundColor = "#2563EB";
+                feedback.innerText = "🔵 Senha Boa - Quase perfeita!";
+                feedback.style.color = "#2563EB";
+            } else {
+                barra.style.backgroundColor = "var(--cor-sucesso)";
+                feedback.innerText = "🟢 Senha Forte - Excelente proteção!";
+                feedback.style.color = "var(--cor-sucesso)";
+            }
         }
 
-        .grid-alerts {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 22px;
-            margin-top: 24px;
+        // ==========================================================================
+        // 7. LÓGICA DO CHECKLIST
+        // ==========================================================================
+        function alternarChecklist(li) {
+            let checkbox = li.querySelector('input[type="checkbox"]');
+            if (event.target !== checkbox) {
+                checkbox.checked = !checkbox.checked;
+            }
+            if (checkbox.checked) {
+                li.classList.add("concluido");
+            } else {
+                li.classList.remove("concluido");
+            }
+            atualizarProgressoChecklist();
         }
 
-        .alert-card {
-            background-color: var(--accent-light);
-            border: 1px solid var(--accent-border);
-            border-radius: var(--radius-md);
-            padding: 24px;
-            transition: transform 0.2s;
+        function atualizarProgressoChecklist() {
+            let total = document.querySelectorAll('.lista-checklist input[type="checkbox"]').length;
+            let marcados = document.querySelectorAll('.lista-checklist input[type="checkbox"]:checked').length;
+            let pct = Math.round((marcados / total) * 100);
+
+            document.getElementById("progresso-checklist").style.width = pct + "%";
+            document.getElementById("texto-progresso-checklist").innerText = `${marcados} de ${total} tarefas concluídas (${pct}%)`;
         }
 
-        .alert-card:hover {
-            transform: translateY(-2px);
+        // ==========================================================================
+        // 8. BUSCA E FILTRO DE DICAS
+        // ==========================================================================
+        function filtrarDicas(termo) {
+            let busca = termo.toLowerCase();
+            let cards = document.querySelectorAll("#conteiner-dicas-cards .cartao-dica-interativo");
+
+            cards.forEach(card => {
+                let palavras = card.getAttribute("data-keywords") || "";
+                let texto = card.innerText.toLowerCase();
+
+                if (palavras.includes(busca) || texto.includes(busca)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
         }
 
-        .alert-card-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
-            color: var(--primary-color);
-            font-weight: 800;
-            font-size: 1.25rem;
-        }
-
-        .alert-box {
-            padding: 22px;
-            border-radius: var(--radius-md);
-            margin-top: 22px;
-            display: flex;
-            gap: 16px;
-            align-items: flex-start;
-            font-size: 1.15rem;
-        }
-
-        .alert-danger {
-            background-color: var(--danger-bg);
-            border-left: 6px solid var(--danger-color);
-            color: #6b1b1b;
-            border-top: 1px solid var(--danger-border);
-            border-right: 1px solid var(--danger-border);
-            border-bottom: 1px solid var(--danger-border);
-        }
-
-        .alert-success {
-            background-color: var(--success-bg);
-            border-left: 6px solid var(--success-color);
-            color: #124227;
-            border-top: 1px solid var(--success-border);
-            border-right: 1px solid var(--success-border);
-            border-bottom: 1px solid var(--success-border);
-        }
-
-        .alert-box i {
-            font-size: 1.6rem;
-            margin-top: 2px;
-        }
-
-        .detector-box {
-            background-color: var(--accent-light);
-            border: 2px dashed var(--accent-color);
+        // Inicialização
+        window.onload = function() {
+            carregarCenarioSimulador();
+        };
+    </script>
+</body>
+</html>
